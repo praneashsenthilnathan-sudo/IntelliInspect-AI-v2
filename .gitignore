@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.idea/
+intelliinspect.db
+backend/models/*.joblib
+backend/processed/*.joblib

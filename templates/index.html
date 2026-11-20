@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IntelliInspect AI — Intelligent Evidence Selection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div>
+          <div class="brand-title">IntelliInspect AI</div>
+          <div class="brand-sub">INTELLIGENT INSPECTION</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-item active" data-section="dashboard">📊 Dashboard</button>
+        <button class="nav-item" data-section="new-inspection">🔍 New Inspection</button>
+        <button class="nav-item" data-section="history">🕘 Inspection History</button>
+        <button class="nav-item" data-section="notifications">
+          🔔 Notifications <span class="badge" id="notif-badge">0</span>
+        </button>
+        <button class="nav-item" data-section="evidence">🧠 Evidence Selection</button>
+        <button class="nav-item" data-section="settings">⚙️ Settings</button>
+        <button class="nav-item" data-section="profile">👤 My Profile</button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="avatar">{{ user_name[0]|upper }}</div>
+        <div>
+          <div class="user-name" id="sidebar-user-name">{{ user_name }}</div>
+          <div class="user-role">Research Prototype</div>
+        </div>
+      </div>
+      <a href="{{ url_for('logout') }}" class="btn-signout">↪ Sign out</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="top-bar">
+      <div>
+        <div class="eyebrow">AI-POWERED MANUFACTURING INTELLIGENCE</div>
+        <h2 id="page-title">Dashboard</h2>
+      </div>
+      <div class="status-pill">● ML SYSTEM ONLINE</div>
+    </div>
+
+    <!-- 1. DASHBOARD -->
+    <section id="dashboard" class="section active">
+      <div class="hero-card">
+        <div class="hero-text">
+          <div class="hero-tag">RANDOM FOREST · ACTIVE EVIDENCE SELECTION</div>
+          <h1>Smarter Inspection.<br />Better Decisions.</h1>
+          <p>Detect faults across electric motors, engines, and electronic systems—and let AI choose the highest-value next measurement within your budget.</p>
+          <button class="btn-white" onclick="switchSection('new-inspection')">Start New Inspection →</button>
+        </div>
+        <div class="hero-visual">
+          <img src="{{ url_for('static', filename='images/motor_hero.png') }}"
+               onerror="this.src='https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=500&q=80'"
+               alt="Electric Motor Hero" class="hero-img" />
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Inspections</span>
+          <div class="stat-value" id="stat-total">0</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Potential Failures</span>
+          <div class="stat-value amber" id="stat-failures">0</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Unread Alerts</span>
+          <div class="stat-value green" id="stat-alerts">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Supported Equipment Systems</h3>
+        <p class="muted">Select any equipment type to jump straight into a tailored fault inspection.</p>
+        <div class="device-grid">
+          <div class="device-card" onclick="startDeviceInspection('electric_motor', 'MOTOR-001')">
+            <img src="{{ url_for('static', filename='images/induction_motor.png') }}"
+                 onerror="this.src='https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80'"
+                 alt="Electric Motor" class="device-img" />
+            <h4>⚡ Electric Motors</h4>
+            <p>Induction motors, bearing wear, winding heat &amp; vibration diagnostics.</p>
+          </div>
+
+          <div class="device-card" onclick="startDeviceInspection('engine', 'ENGINE-001')">
+            <img src="{{ url_for('static', filename='images/engine_unit.png') }}"
+                 onerror="this.src='https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=80'"
+                 alt="Industrial Engine" class="device-img" />
+            <h4>⚙️ Industrial Engines</h4>
+            <p>RPM, torque overload, thermal stress &amp; lubricant oil analysis.</p>
+          </div>
+
+          <div class="device-card" onclick="startDeviceInspection('electronics', 'PCB-001')">
+            <img src="{{ url_for('static', filename='images/electronics_pcb.png') }}"
+                 onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80'"
+                 alt="Electronics PCB" class="device-img" />
+            <h4>🔌 Electronics &amp; PCBs</h4>
+            <p>Power stage ripple, thermal hotspots &amp; component drift detection.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. NEW INSPECTION -->
+    <section id="new-inspection" class="section">
+      <div class="card">
+        <h3>🔍 New Machine Inspection</h3>
+        <p class="muted">Step 1: Pick a quick sample OR enter readings · Step 2: Click Analyse · Step 3: Follow AI's simple advice.</p>
+
+        <!-- 1-Click Easy Presets for Beginners -->
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <button type="button" class="btn-outline" onclick="fillPreset('healthy')">🟢 Try Healthy Motor</button>
+          <button type="button" class="btn-outline" onclick="fillPreset('warning')">🟡 Try Overheating Motor</button>
+          <button type="button" class="btn-outline" onclick="fillPreset('danger')">🔴 Try Faulty Motor</button>
+        </div>
+
+        <form id="inspectionForm" class="form-grid">
+          <div class="form-group">
+            <label>1. Machine Type</label>
+            <select id="device_category" class="input">
+              <option value="electric_motor">⚡ Electric Motor</option>
+              <option value="engine">⚙️ Industrial Engine</option>
+              <option value="electronics">🔌 Electronics / PCB</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>2. Machine Name / ID</label>
+            <input type="text" id="product_id" class="input" value="MOTOR-001" required />
+            <small class="muted">Example: MOTOR-001</small>
+          </div>
+          <div class="form-group">
+            <label>3. Quality Grade</label>
+            <select id="machine_type" class="input">
+              <option value="L">L - Standard</option>
+              <option value="M" selected>M - Medium</option>
+              <option value="H">H - Heavy Duty</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>4. Room Temp (Air K)</label>
+            <input type="number" step="0.1" id="air_temp" class="input" value="298.1" required />
+            <small class="muted">Normal: 295 – 302 K</small>
+          </div>
+          <div class="form-group">
+            <label>5. Machine Heat (Process K)</label>
+            <input type="number" step="0.1" id="process_temp" class="input" value="308.6" required />
+            <small class="muted">Normal: 305 – 311 K</small>
+          </div>
+          <div class="form-group">
+            <label>6. Motor Speed (RPM)</label>
+            <input type="number" id="rpm" class="input" value="1500" required />
+            <small class="muted">Normal: 1350 – 1800 rpm</small>
+          </div>
+          <div class="form-group">
+            <label>7. Turning Force (Torque Nm)</label>
+            <input type="number" step="0.1" id="torque" class="input" value="40" required />
+            <small class="muted">Normal: 25 – 50 Nm</small>
+          </div>
+          <div class="form-group">
+            <label>8. Usage Wear (Minutes)</label>
+            <input type="number" id="tool_wear" class="input" value="100" required />
+            <small class="muted">Replace above 200 min</small>
+          </div>
+          <div class="form-group">
+            <label>9. Checkup Budget (₹)</label>
+            <input type="number" id="budget" class="input" value="100" required />
+            <small class="muted">Max ₹ you can spend</small>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" style="font-size:16px; padding:13px 26px;">
+              ✨ Check Machine Health →
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="predictionResult" class="card" style="display:none;"></div>
+    </section>
+
+    <!-- 5. EVIDENCE SELECTION -->
+    <section id="evidence" class="section">
+      <div class="card">
+        <h3>Smart Evidence Planner</h3>
+        <p class="muted">Maximize diagnostic information gain within a fixed rupee budget.</p>
+        <form id="evidenceForm" class="form-grid">
+          <div class="form-group">
+            <label>Device Category</label>
+            <select id="ev_device" class="input">
+              <option value="electric_motor">Electric Motor</option>
+              <option value="engine">Industrial Engine</option>
+              <option value="electronics">Electronics / PCB</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Available Budget (₹)</label>
+            <input type="number" id="ev_budget" class="input" value="100" required />
+          </div>
+          <div class="form-group">
+            <label>Model Failure Probability (%)</label>
+            <input type="number" id="ev_prob" class="input" value="55" min="0" max="100" required />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Generate Evidence Plan →</button>
+          </div>
+        </form>
+        <div id="evidencePlanOutput" style="margin-top:20px;"></div>
+      </div>
+    </section>
+
+    <!-- 6. SETTINGS -->
+    <section id="settings" class="section">
+      <div class="card">
+        <h3>Inspection Budget</h3>
+        <p class="muted">Set your default rupee budget for new inspections.</p>
+        <div class="form-group" style="max-width: 360px; margin-top: 14px;">
+          <label for="default_budget_input">Default Budget (₹)</label>
+          <input type="number" id="default_budget_input" class="input" value="100" />
+        </div>
+        <button class="btn-primary" onclick="saveDefaultBudget()">Save Settings</button>
+        <span id="settingsMsg" class="muted" style="margin-left: 12px;"></span>
+      </div>
+
+      <div class="card">
+        <h3>Appearance</h3>
+        <p class="muted">Customize your IntelliInspect AI workspace theme.</p>
+        <div class="form-group" style="max-width: 360px; margin-top: 14px;">
+          <label for="themeSelect">Choose Theme</label>
+          <select id="themeSelect" class="input" onchange="changeTheme(this.value)">
+            <option value="dark">Dark Mode (Default Navy)</option>
+            <option value="light">Light Mode (Clean White)</option>
+            <option value="cyber">Midnight Cyber (Deep Purple)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROFILE -->
+    <section id="profile" class="section">
+      <div class="card">
+        <h3>My Profile</h3>
+        <p class="muted">Manage your personal account details.</p>
+        <div class="form-grid" style="margin-top: 16px;">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="profile_name" class="input" value="{{ user_name }}" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="input" value="{{ user_email }}" disabled />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="updateProfile()">Save Changes</button>
+        <span id="profileMsg" class="muted" style="margin-left: 12px;"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
