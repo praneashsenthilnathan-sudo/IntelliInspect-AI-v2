@@ -57,7 +57,7 @@
         <div class="hero-text">
           <div class="hero-tag">RANDOM FOREST · ACTIVE EVIDENCE SELECTION</div>
           <h1>Smarter Inspection.<br />Better Decisions.</h1>
-          <p>Detect faults across electric motors, engines, and electronic systems—and let AI choose the highest-value next measurement within your budget.</p>
+          <p>Detect faults across electric motors, engines, and electronic systems—with or without sensor numbers—and let AI choose the highest-value next measurement within your budget.</p>
           <button class="btn-white" onclick="switchSection('new-inspection')">Start New Inspection →</button>
         </div>
         <div class="hero-visual">
@@ -117,16 +117,15 @@
     <section id="new-inspection" class="section">
       <div class="card">
         <h3>🔍 New Machine Inspection</h3>
-        <p class="muted">Step 1: Pick a quick sample OR enter readings · Step 2: Click Analyse · Step 3: Follow AI's simple advice.</p>
-
-        <!-- 1-Click Easy Presets for Beginners -->
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-          <button type="button" class="btn-outline" onclick="fillPreset('healthy')">🟢 Try Healthy Motor</button>
-          <button type="button" class="btn-outline" onclick="fillPreset('warning')">🟡 Try Overheating Motor</button>
-          <button type="button" class="btn-outline" onclick="fillPreset('danger')">🔴 Try Faulty Motor</button>
-        </div>
+        <p class="muted">Use <strong>Easy Mode (No Numbers Needed)</strong> or switch to <strong>Sensor Values Mode</strong> for exact readings.</p>
 
         <form id="inspectionForm" class="form-grid">
+          <div style="grid-column: 1 / -1; display:flex; gap:10px; flex-wrap:wrap; margin-bottom:4px;">
+            <button type="button" class="btn-outline" onclick="fillPreset('healthy')">🟢 Try Healthy Motor</button>
+            <button type="button" class="btn-outline" onclick="fillPreset('warning')">🟡 Try Overheating Motor</button>
+            <button type="button" class="btn-outline" onclick="fillPreset('danger')">🔴 Try Faulty Motor</button>
+          </div>
+
           <div class="form-group">
             <label>1. Machine Type</label>
             <select id="device_category" class="input">
@@ -187,6 +186,50 @@
       </div>
 
       <div id="predictionResult" class="card" style="display:none;"></div>
+    </section>
+
+    <!-- 3. INSPECTION HISTORY -->
+    <section id="history" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Inspection History</h3>
+            <p class="muted">All past predictions and AI evidence recommendations.</p>
+          </div>
+          <button class="btn-outline" onclick="loadHistory()">↻ Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Asset ID</th>
+                <th>Category</th>
+                <th>Prediction</th>
+                <th>Risk %</th>
+                <th>Recommended Evidence</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr><td colspan="6" class="muted">No inspections found.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NOTIFICATIONS -->
+    <section id="notifications" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Notifications</h3>
+            <p class="muted">Fault alerts and system updates.</p>
+          </div>
+          <button class="btn-outline" onclick="markAllRead()">Mark all as read</button>
+        </div>
+        <div id="notificationsList"></div>
+      </div>
     </section>
 
     <!-- 5. EVIDENCE SELECTION -->
@@ -268,5 +311,6 @@
   </main>
 
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
 </body>
 </html>
